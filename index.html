@@ -16,8 +16,9 @@ progress{accent-color:#ffc450;width:84%;height:14px}p{font-size:clamp(14px,1.6vw
 <body><canvas id="game" tabindex="0" aria-label="CoopSiege" oncontextmenu="return false"></canvas>
 <section id="splash"><main><h1>COOP<span>SIEGE</span></h1><p id="status">Die Festung wird geladen …</p><progress max="1" value="0"></progress></main></section>
 <div id="rotate"><p>Bitte drehe dein Gerät ins Querformat.</p></div>
+<script src="keep-invite.js?v=1"></script>
 <script>
-const config={"companyName":"DefaultCompany","productName":"CoopSiege","productVersion":"0.1.0","streamingAssetsUrl":"StreamingAssets","autoSyncPersistentDataPath":true,"loaderUrl":"Build/72acc0571fd692cae8ea0f49fbd0a870.loader.js","dataUrl":"Build/518b821016e5501dafe70089bfc8a2fb.data.unityweb","frameworkUrl":"Build/2c8a681d9c0ae5305f2399f61860f29b.framework.js.unityweb","codeUrl":"Build/10fabc2dfe775b3bf8ea16d7576c0f4b.wasm.unityweb"};
+const config={"companyName":"DefaultCompany","productName":"CoopSiege","productVersion":"0.1.0","streamingAssetsUrl":"StreamingAssets","autoSyncPersistentDataPath":true,"loaderUrl":"Build/4f19ac49644206bf3a74b8d0085b5354.loader.js","dataUrl":"Build/9a3cf9825d04988d00a22c6fa074fd19.data.unityweb","frameworkUrl":"Build/1c354b11241e60b13b107f0985841567.framework.js.unityweb","codeUrl":"Build/2eb17499628f980211120518f824fedc.wasm.unityweb"};
 config.devicePixelRatio=Math.min(devicePixelRatio,1.5);
 const splash=document.querySelector('#splash'), bar=document.querySelector('progress'), canvas=document.querySelector('canvas');
 function fail(err){console.error(err);splash.hidden=false;bar.hidden=true;document.querySelector('#status').textContent='Start fehlgeschlagen. Bitte lade die Seite in einem aktuellen Browser neu.'}
