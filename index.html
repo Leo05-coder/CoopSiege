@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d30"><title>CoopSiege · Eichenwacht</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b1524;color:#fff4db;font-family:system-ui,sans-serif;overflow:hidden}
+body{height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{width:min(100%,222dvh);height:min(100%,68vw);touch-action:none;outline:0}
+#splash,#rotate{position:fixed;inset:0;background:linear-gradient(90deg,transparent 23%,#071426ed 83%),url(watch.png) center/cover;display:flex;align-items:center;justify-content:flex-end}
+main{text-align:center;width:47%;padding:4vw}h1{font-size:6vw;letter-spacing:-.06em;font-style:italic;line-height:1;margin:0}span{color:#ffc450}
+progress{accent-color:#ffc450;width:84%;height:14px}p{font-size:clamp(14px,1.6vw,26px)}
+#rotate{display:none}#splash[hidden]{display:none}
+@media(orientation:portrait){#rotate{display:flex;justify-content:center;background:linear-gradient(#08162844,#081628ed),url(watch.png) 23% center/cover}#rotate p{padding:1.2em;border-radius:12px;background:#101d30;text-align:center}}
+</style></head>
+<body><canvas id="game" tabindex="0" aria-label="CoopSiege" oncontextmenu="return false"></canvas>
+<section id="splash"><main><h1>COOP<span>SIEGE</span></h1><p id="status">Die Festung wird geladen …</p><progress max="1" value="0"></progress></main></section>
+<div id="rotate"><p>Bitte drehe dein Gerät ins Querformat.</p></div>
+<script>
+const config={"companyName":"DefaultCompany","productName":"CoopSiege","productVersion":"0.1.0","streamingAssetsUrl":"StreamingAssets","autoSyncPersistentDataPath":true,"loaderUrl":"Build/a244b8642165b4a574677ae127fd27f0.loader.js","dataUrl":"Build/8a9e39ceece16e107c60582008a55971.data.unityweb","frameworkUrl":"Build/2c8a681d9c0ae5305f2399f61860f29b.framework.js.unityweb","codeUrl":"Build/8b49ade57e0c805fd39aceb56a466e2f.wasm.unityweb"};
+config.devicePixelRatio=Math.min(devicePixelRatio,1.5);
+const splash=document.querySelector('#splash'), bar=document.querySelector('progress'), canvas=document.querySelector('canvas');
+function fail(err){console.error(err);splash.hidden=false;bar.hidden=true;document.querySelector('#status').textContent='Start fehlgeschlagen. Bitte lade die Seite in einem aktuellen Browser neu.'}
+const loader=document.createElement('script');
+loader.src=config.loaderUrl;loader.onerror=fail;
+loader.onload=()=>createUnityInstance(canvas,config,p=>{bar.value=p}).then(()=>{splash.hidden=true;canvas.focus()}).catch(fail);
+document.body.appendChild(loader);
+</script></body></html>
